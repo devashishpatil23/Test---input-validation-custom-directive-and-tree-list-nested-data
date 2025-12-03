@@ -1,0 +1,27 @@
+<ul class="list-group mb-2">
+  <li class="list-group-item">
+    <!-- show name -->
+    <strong>{{ data?.name }}</strong>
+
+    <!-- CEO section  -->
+    @if (data?.CEO) {
+    <ul class="list-group mt-2 ms-4">
+      <app-tree-list [data]="data.CEO"></app-tree-list>
+    </ul>
+    }
+
+    <!-- show emp title and skip CEO -->
+    @if (data?.title && !data?.CEO) {
+    <span> - {{ data.title }}</span>
+    }
+
+    <!-- show reports -->
+    @if (data?.reports?.length) {
+    <ul class="list-group mt-2 ms-4">
+      @for (child of data.reports; track child.name) {
+      <app-tree-list [data]="child"></app-tree-list>
+      }
+    </ul>
+    }
+  </li>
+</ul>

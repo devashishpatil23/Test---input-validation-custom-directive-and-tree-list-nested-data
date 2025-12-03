@@ -1,0 +1,57 @@
+<div class="my-5">
+  <div class="row justify-content-center text-center">
+    <h2 class="mb-5">
+      Input Validation and Custom Directive to change color based on input
+    </h2>
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          @if (output) {
+          <h4 [appChangeColor]="output" class="mb-4 text-center">
+            Output = <span>{{ output }}</span>
+          </h4>
+          }
+
+          <form [formGroup]="numberForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label for="numberInput" class="form-label fw-bold">
+                Enter a number (1-10):
+              </label>
+
+              <input
+                id="numberInput"
+                type="number"
+                formControlName="numberInput"
+                class="form-control"
+                [class.is-invalid]="
+                  numberForm.get('numberInput')?.invalid &&
+                  numberForm.get('numberInput')?.touched
+                "
+              />
+
+              @if ( numberForm.get('numberInput')?.invalid &&
+              numberForm.get('numberInput')?.touched ) {
+              <div class="invalid-feedback d-block">
+                @if (numberForm.get('numberInput')?.errors?.['required']) {
+                <div>Number is required</div>
+                } @if ( numberForm.get('numberInput')?.errors?.['min'] ||
+                numberForm.get('numberInput')?.errors?.['max'] ) {
+                <div>Number must be between 1 and 10</div>
+                }
+              </div>
+              }
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary w-100"
+              [disabled]="numberForm.invalid"
+            >
+              Submit
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
